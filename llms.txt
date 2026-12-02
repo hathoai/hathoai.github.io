@@ -1,0 +1,23 @@
+# Sovereign Engineering Studio
+
+> Zero-upload browser tools, offline one-time-license engineering suites, and 8 pay-per-call Base Mainnet USDC x402 APIs + official MCP server (`sovereign-x402-mcp`).
+
+Canonical URL: https://hathoai.github.io/
+Live Discovery Registry: https://hathoai.github.io/api-live.json
+Live Storefront & 1-Click Base USDC Checkout: https://hathoai.github.io/go/store.html
+
+## Free Client-Side Browser Tools (100% Local, Zero Uploads)
+- [CSV to SQL DDL & PII Masker](https://hathoai.github.io/tools/csv-to-sql-pii.html)
+- [Solidity Smart Contract Quick Risk Checker](https://hathoai.github.io/tools/solidity-risk-checker.html)
+- [Nginx & Apache Access Log Forensics + Cloudflare WAF](https://hathoai.github.io/tools/nginx-log-analyzer.html)
+
+## Offline Commercial Suites (One-Time License)
+- [SchemaGuard Pro v2.0 ($29 Gumroad)](https://haminthoai.gumroad.com/l/ukjvnb) — Streaming O(1) CSV/JSON/Excel Cleaner, Statistical Drift Diff, Deterministic HMAC PII Vault, dbt/Pydantic/Pandera/SQL DDL
+- [LogSentinel Pro v1.1 ($34 Gumroad)](https://haminthoai.gumroad.com/l/xkxavc) — Zero-Cloud Nginx/Apache/JSONL Forensics & Cloudflare WAF Generator
+- [PropFirm Guard v1 ($29 Gumroad)](https://haminthoai.gumroad.com/l/kdwubd) — Deterministic Drawdown & Risk Calculator
+- [1-Click GEO Fix Pack ($17.10 Base USDC) & All-Access Pro Bundle ($62.10 Base USDC)](https://hathoai.github.io/go/store.html)
+
+## AI Agent MCP Server & Base Mainnet USDC x402 APIs
+- [sovereign-x402-mcp (GitHub)](https://github.com/hathoai/sovereign-x402-mcp) — Zero-dependency Python MCP server (9 tools, `uvx --from git+https://github.com/hathoai/sovereign-x402-mcp sovereign-x402-mcp`)
+- [sovereign-x402-gateway (GitHub)](https://github.com/hathoai/sovereign-x402-gateway) — Standalone permanent-host FastAPI x402 gateway
+- PayTo (Base Mainnet USDC `eip155:8453`): `0x24b41A1A536aA9969AEC93aDf2E2f4A9eC22c2Dc`

@@ -1,0 +1,19 @@
+# Sovereign Engineering Studio — Complete Reference
+
+Origin: https://hathoai.github.io/
+Live Storefront & 1-Click Base USDC Checkout: https://hathoai.github.io/go/store.html
+Machine Discovery Pointer: https://hathoai.github.io/api-live.json
+
+## 1. Live 5-Second Website AI-Search (GEO) Visibility Grader
+- Audits 8 AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot, Bytespider), /llms.txt, TLS/SSL certificates, DNS MX/SPF/DMARC, HTTP security headers, and JSON-LD Schema.org.
+- Auto-generates a custom 1-Click GEO Fix Pack (.zip) unlockable in 3 seconds via Base Mainnet USDC ($17.10).
+
+## 2. Offline Commercial Engineering Suites
+- SchemaGuard Pro v2.0: Streaming O(1) memory CSV/TSV/JSONL/Excel profiler, statistical & schema drift detection, deterministic HMAC tokenization vault, dbt/Pydantic/Pandera/Postgres/BigQuery contract exporters. Gumroad: https://haminthoai.gumroad.com/l/ukjvnb
+- LogSentinel Pro v1.1: Zero-cloud Nginx/Apache/JSONL/.gz forensics, p99 latency, nginx deny & Cloudflare WAF expression generator. Gumroad: https://haminthoai.gumroad.com/l/xkxavc
+- PropFirm Guard v1: Deterministic trading drawdown & risk auditor. Gumroad: https://haminthoai.gumroad.com/l/kdwubd
+
+## 3. x402 Base Mainnet USDC APIs & Official MCP Server
+- Repository: https://github.com/hathoai/sovereign-x402-mcp (9 tools, zero dependencies, pure Python 3.9+ stdlib)
+- Standalone Gateway: https://github.com/hathoai/sovereign-x402-gateway
+- Settlement: Base Mainnet (eip155:8453) USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) to 0x24b41A1A536aA9969AEC93aDf2E2f4A9eC22c2Dc via PayAI Facilitator.
