@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free Nginx &amp; Apache Access Log Analyzer + Cloudflare WAF Rule Generator</title>
+  <meta name="description" content="Analyze Nginx/Apache access logs 100% locally in your browser. Detect 5xx spikes, .env/wp-login/SQLi scanner bots, egress waste, and generate copy-paste nginx deny &amp; Cloudflare WAF rules.">
+  <link rel="canonical" href="https://hathoai.github.io/tools/nginx-log-analyzer.html">
+  <style>
+    :root{--bg:#090d16;--card:#111827;--border:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#38bdf8;--green:#10b981;--btn:#2563eb}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+    a{color:var(--accent);text-decoration:none}
+    .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+    h1{font-size:clamp(24px,3.8vw,34px);margin:0 0 8px}
+    .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+    textarea{width:100%;min-height:180px;background:#0f172a;color:#e5e7eb;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
+    button{font:inherit;border-radius:8px;border:1px solid var(--border);background:#0f172a;color:var(--text);padding:9px 14px;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--btn);border-color:var(--btn);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+    .card h2{margin:0 0 10px;font-size:16px}
+    pre{background:#0b1120;border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:12.5px;margin:0;white-space:pre-wrap}
+    .upsell{margin-top:20px;background:linear-gradient(135deg,#111827,#0f2238);border:1px solid #1d4ed8;border-radius:14px;padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .cta{display:inline-block;background:#2563eb;color:#fff;padding:10px 18px;border-radius:9px;font-weight:700}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">&larr; Sovereign Engineering Studio</a>
+    <a href="https://haminthoai.gumroad.com/l/xkxavc">Get LogSentinel Pro ($34)</a>
+  </div>
+  <h1>Nginx / Apache Access Log Forensics &amp; WAF Generator</h1>
+  <p class="sub">100% browser-local log triage. Zero server uploads. Flags 5xx errors, brute-force &amp; vulnerability scanners (<code>.env</code>, <code>wp-login</code>, SQLi, traversal) and builds instant <code>nginx deny</code> + Cloudflare WAF rules.</p>
+
+  <textarea id="logInput" spellcheck="false"></textarea>
+  <div class="controls">
+    <button class="btn-primary" onclick="analyzeLogs()">Analyze Access Logs</button>
+    <button onclick="loadSample()">Load Attack Sample</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Traffic, 5xx &amp; Threat Summary</h2>
+      <pre id="summaryOut"></pre>
+    </div>
+    <div class="card">
+      <h2>Auto-Generated Nginx &amp; Cloudflare WAF Rules</h2>
+      <pre id="wafOut"></pre>
+    </div>
+  </div>
+
+  <div class="upsell">
+    <div>
+      <strong>Need Multi-GB <code>.gz</code> Streaming, Route-Normalized p95/p99 Latency &amp; JSONL Support?</strong>
+      <div style="color:#9ca3af;font-size:13.5px">LogSentinel Pro v1.1 runs 100% offline with zero Datadog/Splunk bills — or call <code>/v1/x402/log-forensics</code> for $0.03 Base USDC.</div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="cta" href="https://haminthoai.gumroad.com/l/xkxavc">Buy LogSentinel Pro ($34)</a>
+      <a class="cta" style="background:#059669" href="../go/store.html">Pay USDC (-10% = $30.60)</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const SAMPLE_LOG = `198.51.100.24 - - [02/Dec/2026:10:01:02 +0000] "GET /.env HTTP/1.1" 404 162 "-" "curl/8.4.0"
+198.51.100.24 - - [02/Dec/2026:10:01:03 +0000] "POST /wp-login.php HTTP/1.1" 404 162 "-" "python-requests/2.31"
+198.51.100.24 - - [02/Dec/2026:10:01:04 +0000] "GET /api/items?id=1%20UNION%20SELECT%201,2 HTTP/1.1" 400 220 "-" "sqlmap/1.7"
+203.0.113.77 - - [02/Dec/2026:10:01:05 +0000] "GET /../../etc/passwd HTTP/1.1" 403 190 "-" "Go-http-client/1.1"
+203.0.113.77 - - [02/Dec/2026:10:01:06 +0000] "GET /.git/config HTTP/1.1" 404 162 "-" "Go-http-client/1.1"
+10.0.0.15 - - [02/Dec/2026:10:01:07 +0000] "GET /api/checkout HTTP/1.1" 502 512 "-" "Mozilla/5.0"
+10.0.0.16 - - [02/Dec/2026:10:01:08 +0000] "GET /pricing HTTP/1.1" 200 18420 "-" "Mozilla/5.0"`;
+
+const LINE_RE = /^(\S+)\s+\S+\s+\S+\s+\[[^\]]+\]\s+"(\S+)\s+(\S+)[^"]*"\s+(\d{3})\s+(\d+|-)/;
+const ATTACK_RE = /(\.env|\.git\/|wp-login|xmlrpc\.php|phpinfo|\.\.\/|union(\+|%20|\s)+select|<script|etc\/passwd)/i;
+
+function analyzeLogs(){
+  const lines = document.getElementById("logInput").value.split(/\r?\n/).filter(Boolean);
+  const statuses = {"2xx":0,"3xx":0,"4xx":0,"5xx":0};
+  const maliciousIps = {};
+  const errPaths = {};
+  let parsed = 0, attackHits = 0, botBytes = 0;
+
+  for (const ln of lines){
+    const m = ln.match(LINE_RE);
+    if (!m) continue;
+    parsed++;
+    const [, ip, method, path, codeStr, bytesStr] = m;
+    const code = parseInt(codeStr, 10);
+    const b = bytesStr === "-" ? 0 : parseInt(bytesStr, 10);
+    const bucket = Math.floor(code / 100) + "xx";
+    if (statuses[bucket] !== undefined) statuses[bucket]++;
+    if (code >= 500) errPaths[path] = (errPaths[path] || 0) + 1;
+    if (ATTACK_RE.test(path)){
+      attackHits++;
+      botBytes += b;
+      maliciousIps[ip] = (maliciousIps[ip] || 0) + 1;
+    }
+  }
+
+  const badIpList = Object.entries(maliciousIps).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  document.getElementById("summaryOut").textContent = JSON.stringify({
+    parsed_lines: parsed,
+    status_breakdown: statuses,
+    attack_probe_hits: attackHits,
+    malicious_ips: maliciousIps,
+    top_5xx_paths: errPaths,
+    sample_bot_bytes: botBytes
+  }, null, 2);
+
+  const nginxRules = badIpList.length ? badIpList.map(ip => `deny ${ip};`).join("\n") : "# No malicious scanner IPs detected";
+  const cfExpr = badIpList.length
+    ? `(ip.src in {${badIpList.join(" ")}}) or (http.request.uri.path contains ".env") or (http.request.uri.path contains "wp-login")`
+    : `(http.request.uri.path contains ".env") or (http.request.uri.path contains ".git")`;
+  document.getElementById("wafOut").textContent = `# Nginx /etc/nginx/conf.d/block_scanners.conf\n${nginxRules}\n\n# Cloudflare WAF Custom Expression (Action: Block)\n${cfExpr}`;
+}
+
+function loadSample(){ document.getElementById("logInput").value = SAMPLE_LOG; analyzeLogs(); }
+loadSample();
+</script>
+</body>
+</html>

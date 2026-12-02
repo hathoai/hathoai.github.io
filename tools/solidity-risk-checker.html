@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free Solidity Security Risk Checker — Reentrancy, tx.origin &amp; Access Control Scanner</title>
+  <meta name="description" content="Instant 100% browser-based Solidity smart contract security scanner. Detects CEI reentrancy, tx.origin authentication, unsafe delegatecall, selfdestruct, weak randomness &amp; unprotected admin functions.">
+  <link rel="canonical" href="https://hathoai.github.io/tools/solidity-risk-checker.html">
+  <style>
+    :root{--bg:#090d16;--card:#111827;--border:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#38bdf8;--red:#ef4444;--warn:#f59e0b;--green:#10b981;--btn:#2563eb}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+    a{color:var(--accent);text-decoration:none}
+    .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+    h1{font-size:clamp(24px,3.8vw,34px);margin:0 0 8px}
+    .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+    textarea{width:100%;min-height:220px;background:#0f172a;color:#e5e7eb;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
+    button{font:inherit;border-radius:8px;border:1px solid var(--border);background:#0f172a;color:var(--text);padding:9px 14px;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--btn);border-color:var(--btn);color:#fff}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+    .finding{border-left:4px solid var(--warn);background:#0b1120;padding:12px 14px;border-radius:8px;margin-bottom:10px}
+    .finding.CRITICAL{border-left-color:var(--red)}
+    .finding.HIGH{border-left-color:#fb923c}
+    .finding.LOW{border-left-color:var(--accent)}
+    .sev{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-right:8px}
+    .sev.CRITICAL{background:rgba(239,68,68,.2);color:#fca5a5}
+    .sev.HIGH{background:rgba(251,146,60,.2);color:#fdba74}
+    .sev.MEDIUM{background:rgba(245,158,11,.2);color:#fcd34d}
+    .sev.LOW{background:rgba(56,189,248,.2);color:#7dd3fc}
+    .score{font-size:28px;font-weight:800}
+    .upsell{margin-top:20px;background:linear-gradient(135deg,#111827,#0f2238);border:1px solid #1d4ed8;border-radius:14px;padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .cta{display:inline-block;background:#2563eb;color:#fff;padding:10px 18px;border-radius:9px;font-weight:700}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">&larr; Sovereign Engineering Studio</a>
+    <a href="https://github.com/hathoai/sovereign-x402-mcp">Install x402 MCP Server for Claude/Cursor</a>
+  </div>
+  <h1>Solidity Smart Contract Quick Risk Checker</h1>
+  <p class="sub">100% client-side deterministic static analysis. Paste Solidity code to detect CEI reentrancy, <code>tx.origin</code> auth, unsafe <code>delegatecall</code>, <code>selfdestruct</code>, weak randomness, and unprotected admin routines.</p>
+
+  <textarea id="solInput" spellcheck="false"></textarea>
+  <div class="controls">
+    <button class="btn-primary" onclick="scanSolidity()">Scan Solidity Contract</button>
+    <button onclick="loadVulnerable()">Load Vulnerable Sample</button>
+  </div>
+
+  <div class="card" id="summaryCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div><div style="color:#9ca3af;font-size:13px">Security Risk Score (0 = Safe, 100 = Critical)</div><div class="score" id="scoreVal">--</div></div>
+      <div id="verdictBadge" style="font-weight:700"></div>
+    </div>
+  </div>
+  <div id="findingsBox"></div>
+
+  <div class="upsell">
+    <div>
+      <strong>Automate Smart Contract Audits &amp; Live EVM Preflight inside AI Agents (x402 Base USDC)</strong>
+      <div style="color:#9ca3af;font-size:13.5px">Call <code>solidity_security_scan</code> ($0.04), <code>evm_tx_preflight</code> ($0.02), and <code>token_allowance_risk</code> ($0.02) via MCP or HTTP x402 with zero API keys.</div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="cta" href="https://github.com/hathoai/sovereign-x402-mcp">Install sovereign-x402-mcp</a>
+      <a class="cta" style="background:#059669" href="../go/store.html?path=/.well-known/x402">Inspect /.well-known/x402</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const VULN_SAMPLE = `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract DemoVault {
+    mapping(address => uint256) public balances;
+    address public owner;
+
+    function initialize(address _owner) external {
+        owner = _owner;
+    }
+
+    function withdraw(uint256 amount) external {
+        require(tx.origin == owner || balances[msg.sender] >= amount);
+        (bool ok, ) = msg.sender.call{value: amount}("");
+        balances[msg.sender] -= amount;
+    }
+
+    function exec(address target, bytes calldata data) external {
+        target.delegatecall(data);
+    }
+
+    function pickWinner() external view returns (uint256) {
+        return uint256(keccak256(abi.encodePacked(block.timestamp, block.prevrandao))) % 10;
+    }
+}`;
+
+const CHECKS = [
+  {id:"SWC-115", sev:"CRITICAL", weight:28, title:"tx.origin used for authorization", re:/\btx\.origin\b/g, fix:"Replace tx.origin with msg.sender to prevent phishing drain attacks."},
+  {id:"SWC-112", sev:"CRITICAL", weight:28, title:"Unsafe delegatecall to external target", re:/\.delegatecall\s*\(/g, fix:"Restrict delegatecall strictly to immutable/verified implementation addresses with access control."},
+  {id:"SWC-106", sev:"CRITICAL", weight:25, title:"Deprecated / dangerous selfdestruct", re:/\bselfdestruct\s*\(/g, fix:"Remove selfdestruct (deprecated under EIP-6780) or strictly guard behind timelocked multisig."},
+  {id:"SWC-107", sev:"HIGH", weight:22, title:"Potential CEI Reentrancy (external .call before state update)", custom: code => {
+    const hits = [];
+    const lines = code.split(/\r?\n/);
+    for (let i=0; i<lines.length; i++){
+      if (/\.call\s*(\{|\()/.test(lines[i])){
+        const after = lines.slice(i+1, Math.min(lines.length, i+8)).join("\n");
+        if (/\b\w+\s*\[[^\]]+\]\s*(-=|\+=|=)/.test(after)){
+          hits.push({line:i+1, snippet:lines[i].trim()});
+        }
+      }
+    }
+    return hits;
+  }, fix:"Apply Checks-Effects-Interactions (update balances BEFORE external .call) and add ReentrancyGuard nonReentrant."},
+  {id:"SWC-104", sev:"HIGH", weight:16, title:"Unchecked low-level call return value", custom: code => {
+    const hits = [];
+    const lines = code.split(/\r?\n/);
+    for (let i=0; i<lines.length; i++){
+      if (/\.(call|delegatecall|send)\s*(\{|\()/.test(lines[i])){
+        const block = lines.slice(i, Math.min(lines.length, i+4)).join("\n");
+        if (!/require\s*\(|if\s*\(\s*!/.test(block)) hits.push({line:i+1, snippet:lines[i].trim()});
+      }
+    }
+    return hits;
+  }, fix:"Explicitly check the boolean success return value (require(ok, 'CALL_FAILED'))."},
+  {id:"SWC-105", sev:"HIGH", weight:18, title:"Potentially unprotected privileged function", custom: code => {
+    const hits = [];
+    const lines = code.split(/\r?\n/);
+    for (let i=0; i<lines.length; i++){
+      if (/function\s+(initialize|setOwner|withdrawAll|mint|pause|upgradeTo|exec)\b/.test(lines[i])){
+        const sig = lines.slice(i, Math.min(lines.length, i+3)).join(" ");
+        if (/(external|public)/.test(sig) && !/(onlyOwner|onlyRole|initializer|onlyAdmin|require\s*\(\s*msg\.sender)/.test(sig)){
+          hits.push({line:i+1, snippet:lines[i].trim()});
+        }
+      }
+    }
+    return hits;
+  }, fix:"Protect admin/initializer functions with OpenZeppelin Ownable/AccessControl or initializer modifier."},
+  {id:"SWC-120", sev:"MEDIUM", weight:12, title:"Weak on-chain randomness (block.timestamp / prevrandao / blockhash)", re:/\b(block\.timestamp|block\.prevrandao|block\.difficulty|blockhash\s*\()/g, fix:"Use Chainlink VRF or commit-reveal instead of validator-manipulable block properties for randomness."},
+  {id:"SWC-103", sev:"LOW", weight:5, title:"Floating pragma version", re:/pragma\s+solidity\s+\^/g, fix:"Pin an exact Solidity compiler version (e.g., pragma solidity 0.8.24;) for deterministic builds."}
+];
+
+function scanSolidity(){
+  const code = document.getElementById("solInput").value;
+  const lines = code.split(/\r?\n/);
+  const findings = [];
+  for (const c of CHECKS){
+    if (c.custom){
+      for (const h of c.custom(code)) findings.push({...c, line:h.line, snippet:h.snippet});
+    } else {
+      lines.forEach((ln, idx) => {
+        if (c.re.test(ln)) findings.push({...c, line:idx+1, snippet:ln.trim()});
+        c.re.lastIndex = 0;
+      });
+    }
+  }
+  const score = Math.min(100, findings.reduce((a, f) => a + f.weight, 0));
+  document.getElementById("scoreVal").textContent = score + " / 100";
+  document.getElementById("scoreVal").style.color = score >= 50 ? "#ef4444" : (score >= 20 ? "#f59e0b" : "#10b981");
+  document.getElementById("verdictBadge").textContent = findings.length + " finding(s) detected";
+  document.getElementById("findingsBox").innerHTML = findings.length
+    ? findings.map(f => `<div class="finding ${f.sev}"><div><span class="sev ${f.sev}">${f.sev}</span><strong>${f.id}: ${f.title}</strong> <span style="color:#9ca3af">(Line ${f.line})</span></div><div style="font-family:monospace;font-size:12.5px;margin:6px 0;color:#e5e7eb">${f.snippet.replace(/</g,"&lt;")}</div><div style="color:#9ca3af;font-size:13px">Fix: ${f.fix}</div></div>`).join("")
+    : `<div class="card" style="color:#10b981">No common high-risk static patterns detected in this snippet.</div>`;
+}
+
+function loadVulnerable(){ document.getElementById("solInput").value = VULN_SAMPLE; scanSolidity(); }
+loadVulnerable();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Redirecting to Sovereign Engineering Live Storefront...</title>
+  <meta name="robots" content="noindex">
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:#0b1020;color:#e5e7eb;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px}
+    .card{max-width:520px;background:#111827;border:1px solid #1f2937;border-radius:14px;padding:28px;text-align:center}
+    a{color:#38bdf8;text-decoration:none;font-weight:600}
+    .btn{display:inline-block;margin-top:14px;padding:10px 18px;background:#2563eb;color:#fff;border-radius:8px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Connecting to Live Storefront &amp; USDC Checkout...</h2>
+    <p id="status">Resolving active HTTPS endpoint from <code>api-live.json</code>...</p>
+    <p><a id="fallback" class="btn" href="https://fact-sends-jennifer-mask.trycloudflare.com">Open Live Storefront</a></p>
+    <p style="font-size:13px;color:#9ca3af;margin-top:18px">Or buy directly on Gumroad: <a href="https://haminthoai.gumroad.com/l/ukjvnb">SchemaGuard Pro ($29)</a> · <a href="https://haminthoai.gumroad.com/l/xkxavc">LogSentinel Pro ($34)</a></p>
+  </div>
+  <script>
+    (async function(){
+      var fallback = "https://fact-sends-jennifer-mask.trycloudflare.com";
+      var params = new URLSearchParams(window.location.search);
+      var subPath = params.get("path") || "";
+      if (subPath && !subPath.startsWith("/")) subPath = "/" + subPath;
+      try {
+        var r = await fetch("../api-live.json?t=" + Date.now(), {cache: "no-store"});
+        if (r.ok) {
+          var j = await r.json();
+          if (j.api_base_url && j.api_base_url.startsWith("https://")) {
+            fallback = j.api_base_url.replace(/\/$/, "");
+          }
+        }
+      } catch (e) {}
+      var dest = fallback + subPath;
+      document.getElementById("fallback").href = dest;
+      document.getElementById("status").textContent = "Redirecting to " + dest;
+      window.location.replace(dest);
+    })();
+  </script>
+</body>
+</html>
