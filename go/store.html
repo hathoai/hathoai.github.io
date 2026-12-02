@@ -29,7 +29,9 @@
         var r = await fetch("../api-live.json?t=" + Date.now(), {cache: "no-store"});
         if (r.ok) {
           var j = await r.json();
-          if (j.api_base_url && j.api_base_url.startsWith("https://")) {
+          if (j.storefront_url && j.storefront_url.startsWith("https://")) {
+            fallback = j.storefront_url.replace(/\/$/, "");
+          } else if (j.api_base_url && j.api_base_url.startsWith("https://")) {
             fallback = j.api_base_url.replace(/\/$/, "");
           }
         }

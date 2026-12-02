@@ -1,15 +1,18 @@
 {
-  "api_base_url": "https://fact-sends-jennifer-mask.trycloudflare.com",
-  "well_known_x402": "https://fact-sends-jennifer-mask.trycloudflare.com/.well-known/x402",
-  "well_known_x402_json": "https://fact-sends-jennifer-mask.trycloudflare.com/.well-known/x402.json",
-  "agents_json": "https://fact-sends-jennifer-mask.trycloudflare.com/agents.json",
-  "mcp_http_endpoint": "https://fact-sends-jennifer-mask.trycloudflare.com/mcp",
-  "openapi_url": "https://fact-sends-jennifer-mask.trycloudflare.com/openapi.json",
-  "llms_txt_url": "https://fact-sends-jennifer-mask.trycloudflare.com/llms.txt",
+  "api_base_url": "https://sovereign-x402-gateway.onrender.com",
+  "storefront_url": "https://fact-sends-jennifer-mask.trycloudflare.com",
+  "well_known_x402": "https://sovereign-x402-gateway.onrender.com/.well-known/x402",
+  "well_known_x402_json": "https://sovereign-x402-gateway.onrender.com/.well-known/x402.json",
+  "agents_json": "https://sovereign-x402-gateway.onrender.com/agents.json",
+  "mcp_http_endpoint": "https://sovereign-x402-gateway.onrender.com/mcp",
+  "openapi_url": "https://sovereign-x402-gateway.onrender.com/openapi.json",
+  "llms_txt_url": "https://sovereign-x402-gateway.onrender.com/llms.txt",
   "payTo": "0x24b41A1A536aA9969AEC93aDf2E2f4A9eC22c2Dc",
   "network": "eip155:8453",
   "facilitator": "https://facilitator.payai.network",
   "mcp_repo": "https://github.com/hathoai/sovereign-x402-mcp",
   "gateway_repo": "https://github.com/hathoai/sovereign-x402-gateway",
-  "updated_at": "2026-12-02T22:53:30+00:00"
+  "glama_listing": "https://glama.ai/mcp/servers/hathoai/sovereign-x402-mcp",
+  "x402scan_origin_id": "674f2de0-00db-4aff-90d7-befe50b1f3e3",
+  "updated_at": "2026-12-02T23:37:00+00:00"
 }
