@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data Hygiene & PII Rescue — Before/After Proof (sample_messy_orders_today.csv)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background:#0b1220; color:#e2e8f0; margin:0; padding:28px; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { margin:0 0 6px 0; font-size:24px; color:#f8fafc; }
+  .sub { color:#94a3b8; margin-bottom:20px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:20px; }
+  .card { background:#111c33; border:1px solid #1e293b; border-radius:10px; padding:14px; }
+  .k { font-size:12px; color:#94a3b8; text-transform:uppercase; }
+  .v { font-size:24px; font-weight:700; margin-top:4px; color:#34d399; }
+  .v.warn { color:#f87171; }
+  .sec { background:#111c33; border:1px solid #1e293b; border-radius:10px; padding:16px; margin-bottom:16px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+  th, td { border:1px solid #1e293b; padding:6px 8px; text-align:left; white-space:nowrap; }
+  th { background:#0f172a; color:#cbd5e1; }
+  .badge { background:#dc2626; color:#fff; padding:2px 8px; border-radius:6px; font-size:12px; }
+  code { background:#0f172a; padding:2px 6px; border-radius:4px; color:#fbbf24; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Data Hygiene &amp; PII Rescue — Before / After Proof Report</h1>
+  <div class="sub">File: <code>sample_messy_orders_today.csv</code> &bull; Processed 100% offline in <strong>10.9 ms</strong> &bull; Zero cloud upload</div>
+  <div class="grid">
+    <div class="card"><div class="k">Health Score</div><div class="v">71.4 &rarr; 97.5</div></div>
+    <div class="card"><div class="k">Duplicates Removed</div><div class="v">2</div></div>
+    <div class="card"><div class="k">PII Cells Redacted</div><div class="v warn">21</div></div>
+    <div class="card"><div class="k">Dates + Currencies Fixed</div><div class="v">5 + 7</div></div>
+  </div>
+  <div class="sec">
+    <h3>1. PII Leaks Neutralized &amp; Schema Drift</h3>
+    <p><strong>Redacted PII Breakdown (mask):</strong> <code>API_SECRET: 1, CREDIT_CARD: 2, EMAIL: 7, IBAN: 1, IPV4: 2, PHONE: 6, SSN: 2</code></p>
+    <p><strong>Encoding / Delimiter Auto-Repaired:</strong> <code>utf-8</code> / <code>&#x27;;&#x27;</code> &rarr; <code>utf-8</code> / <code>','</code> &bull; Ragged rows repaired: <strong>1</strong></p>
+    <p><strong>Drift Status:</strong> <span class='badge'>BREAKING</span> | Breaking Issues: <strong>1</strong> | Missing Columns: <code>status</code> | Added Columns: <code>vendor_region</code></p>
+  </div>
+  <div class="sec">
+    <h3>2. BEFORE (Raw Dirty Input — First 6 Rows)</h3>
+    <table><thead><tr><th>order_id</th><th>order_date</th><th>customer_email</th><th>phone</th><th>amount_usd</th><th>payment_note</th><th>vendor_region</th></tr></thead><tbody><tr><td>ORD-2001</td><td>12/03/2026</td><td>alice.nguyen@clientcorp.com</td><td>+1-415-555-0199</td><td>$1,250.50</td><td>card 4111-1111-1111-1111 ok</td><td>US</td></tr><tr><td>ORD-2001</td><td>Dec 3, 2026</td><td>alice.nguyen@clientcorp.com</td><td></td><td>$1,250.50</td><td>duplicate webhook retry</td><td>US</td></tr><tr><td>ORD-2002</td><td>2026/12/03</td><td>bob.tran@retailvn.io</td><td>+84 912-345-678</td><td>€840,75</td><td>key=sk_live_998877665544332211</td><td>EU</td></tr><tr><td>ORD-2003</td><td>03-12-2026</td><td>N/A</td><td>415-555-0144</td><td>450.00 USD</td><td>manual invoice</td><td>VN</td></tr><tr><td>ORD-2004</td><td>2026-12-03</td><td>carol.le@saasops.dev</td><td>+1-212-555-0188</td><td>$2,990.00</td><td>ip=192.168.10.45 ssn 123-45-6789</td><td>US</td></tr><tr><td>ORD-2004</td><td>2026-12-03</td><td>carol.le@saasops.dev</td><td>+1-212-555-0188</td><td>$2,990.00</td><td>ip=192.168.10.45 ssn 123-45-6789</td><td>US</td></tr></tbody></table>
+  </div>
+  <div class="sec">
+    <h3>3. AFTER (Cleaned, Normalized, Deduplicated &amp; PII-Safe — First 6 Rows)</h3>
+    <table><thead><tr><th>order_id</th><th>order_date</th><th>customer_email</th><th>phone</th><th>amount_usd</th><th>payment_note</th><th>vendor_region</th></tr></thead><tbody><tr><td>ORD-2001</td><td>2026-12-03</td><td>a***@clientcorp.com</td><td>***-***-0199</td><td>1250.50</td><td>card ****-****-****-1111 ok</td><td>US</td></tr><tr><td>ORD-2002</td><td>2026-12-03</td><td>b***@retailvn.io</td><td>***-***-5678</td><td>840.75</td><td>key=[MASKED_TOKEN]</td><td>EU</td></tr><tr><td>ORD-2003</td><td>2026-12-03</td><td></td><td>***-***-0144</td><td>450.00</td><td>manual invoice</td><td>VN</td></tr><tr><td>ORD-2004</td><td>2026-12-03</td><td>c***@saasops.dev</td><td>***-***-0188</td><td>2990.00</td><td>ip=192.168.xxx.xxx ssn ***-**-****</td><td>US</td></tr><tr><td>ORD-2005</td><td>2026-12-03</td><td>d***@agency.co</td><td></td><td></td><td>missing amount from vendor</td><td>APAC</td></tr><tr><td>ORD-2006</td><td>2026-12-03</td><td>e***@fintech.io</td><td>***-***-0122</td><td>615.00</td><td>iban DE89****3000</td><td>EU;EXTRA_RAGGED_CELL</td></tr></tbody></table>
+  </div>
+  <div class="sec">
+    <h3>4. Turnkey 24h Rescue Pricing &amp; 15-Minute Free Sample</h3>
+    <p><strong>Free Proof First:</strong> Send 50&ndash;100 sample rows and receive your cleaned file + Before/After HTML report in <strong>15 minutes</strong> before paying anything.</p>
+    <p><strong>Tier 1 &mdash; One-Time Data Rescue (&lt;24h):</strong> <code>$49 USD</code> (or <code>$45 Base USDC</code>) &mdash; Clean UTF-8/ISO-8601 output, deduplication, PII masking, HTML audit report, Postgres DDL &amp; Pydantic schema.</p>
+    <p><strong>Tier 2 &mdash; Automated 1-Command Offline Script + Schema Drift (24&ndash;48h):</strong> <code>$129 USD</code> (or <code>$119 Base USDC</code>) &mdash; Everything in Tier 1 + zero-dependency local Python script &amp; breaking schema-drift alerts for future drops.</p>
+    <p style="color:#94a3b8;font-size:12.5px;">Direct Base USDC Treasury: <code>0x24b41A1A536aA9969AEC93aDf2E2f4A9eC22c2Dc</code></p>
+  </div>
+</div>
+</body>
+</html>
