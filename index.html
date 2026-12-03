@@ -215,7 +215,20 @@
       const btn = document.getElementById("geoBtn");
       const statusEl = document.getElementById("geoStatus");
       const resultEl = document.getElementById("geoResult");
-      const API_URL = "https://sovereign-x402-gateway.onrender.com/api/geo/scan";
+      const PRIMARY_API = "https://sovereign-x402-gateway.onrender.com/api/geo/scan";
+      async function resolveApiUrls() {
+        const urls = [];
+        try {
+          const r = await fetch("api-live.json?t=" + Date.now());
+          if (r.ok) {
+            const j = await r.json();
+            if (j.api_base_url) urls.push(j.api_base_url.replace(/\/$/, "") + "/api/geo/scan");
+            if (j.storefront_url && j.storefront_url !== j.api_base_url) urls.push(j.storefront_url.replace(/\/$/, "") + "/api/geo/scan");
+          }
+        } catch (_) {}
+        if (!urls.includes(PRIMARY_API)) urls.push(PRIMARY_API);
+        return urls;
+      }
 
       function esc(s) {
         return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -231,29 +244,44 @@
         resultEl.style.display = "none";
 
         try {
-          const resp = await fetch(API_URL, {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({domain})
-          });
-          const data = await resp.json();
-          if (!resp.ok || !data.ok) {
-            statusEl.textContent = "Scan error: " + (data.error || "Unable to scan domain.");
+          const urls = await resolveApiUrls();
+          let resp = null, data = null;
+          for (const apiUrl of urls) {
+            try {
+              const r = await fetch(apiUrl, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({domain})
+              });
+              if (r.status < 500) {
+                resp = r;
+                data = await r.json();
+                break;
+              }
+            } catch (_) {}
+          }
+          if (!resp || !resp.ok || !data || (!data.ok && !data.domain)) {
+            statusEl.textContent = "Scan error: " + ((data && (data.error || data.detail)) || "Unable to scan domain.");
             return;
           }
-          statusEl.textContent = "Live scan complete for " + data.domain + " (HTTP " + data.http_status + ").";
-          const color = data.geo_ai_score >= 75 ? "#10b981" : data.geo_ai_score >= 55 ? "#f59e0b" : "#ef4444";
-          const botsHtml = Object.entries(data.ai_crawlers || {}).map(([name, st]) => {
-            const cls = st === "ALLOWED" ? "bot-chip bot-ok" : "bot-chip bot-bad";
-            return `<span class="${cls}">${esc(name)}: ${esc(st)}</span>`;
+          const score = data.geo_ai_score != null ? data.geo_ai_score : (data.geo_score != null ? data.geo_score : 0);
+          const grade = data.grade || (score >= 90 ? "A" : score >= 75 ? "B" : score >= 60 ? "C" : "D");
+          statusEl.textContent = "Live scan complete for " + data.domain + " (HTTP " + (data.http_status || 200) + ").";
+          const color = score >= 75 ? "#10b981" : score >= 55 ? "#f59e0b" : "#ef4444";
+          const botsObj = data.ai_crawlers || (data.crawlers && data.crawlers.bots) || {};
+          const botsHtml = Object.entries(botsObj).map(([name, st]) => {
+            const label = typeof st === "object" ? (st.status || "ALLOWED") : st;
+            const cls = String(label).toUpperCase().includes("ALLOW") ? "bot-chip bot-ok" : "bot-chip bot-bad";
+            return `<span class="${cls}">${esc(name)}: ${esc(label)}</span>`;
           }).join("");
-          const issuesHtml = (data.issues && data.issues.length)
-            ? `<ul class="issue-list">${data.issues.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`
+          const rawIssues = data.issues || data.top_issues || [];
+          const issuesHtml = rawIssues.length
+            ? `<ul class="issue-list">${rawIssues.map(i => `<li>${esc(typeof i === "object" ? (i.message || i.title || JSON.stringify(i)) : i)}</li>`).join("")}</ul>`
             : `<p style="color:#10b981;font-weight:600">No major GEO blockers found on homepage.</p>`;
 
           resultEl.innerHTML = `
             <div class="score-row">
-              <div class="score-pill" style="color:${color}">${esc(data.geo_ai_score)}/100 · Grade ${esc(data.grade)}</div>
+              <div class="score-pill" style="color:${color}">${esc(score)}/100 · Grade ${esc(grade)}</div>
               <div>
                 <div style="font-weight:700;font-size:16px">${esc(data.domain)}</div>
                 <div style="font-size:13px;color:#9ca3af">
@@ -273,7 +301,7 @@
           `;
           resultEl.style.display = "block";
         } catch (err) {
-          statusEl.textContent = "Cloud scanner waking up — please retry in 5 seconds or open the Live Storefront.";
+          statusEl.textContent = "Scanner temporarily busy — please retry in 5 seconds or open the Live Storefront.";
         } finally {
           btn.disabled = false;
           btn.textContent = "Scan AI-Search Score Free →";
