@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sovereign Engineering Studio — Free Privacy-First Dev Tools, Offline Suites &amp; x402 Base USDC APIs</title>
-  <meta name="description" content="100% client-side browser tools for CSV-to-SQL &amp; PII Masking, Solidity Security Risk Scanning, and Nginx Log Forensics — plus offline Pro suites and x402 Base Mainnet USDC APIs for AI agents.">
+  <title>Sovereign Engineering Studio — Live AI-Search (GEO) Grader, Offline Pro Suites &amp; 8 Base USDC x402 APIs</title>
+  <meta name="description" content="Free 5-second AI-Search (GEO) Visibility Scanner for ChatGPT/Claude/Perplexity, 100% client-side CSV/Solidity/Nginx browser tools, offline Pro suites (SchemaGuard v2.0, LogSentinel Pro), and 8 live Base Mainnet USDC x402 APIs.">
   <link rel="canonical" href="https://hathoai.github.io/">
-  <meta property="og:title" content="Sovereign Engineering Studio — Privacy-First Dev Tools &amp; x402 APIs">
-  <meta property="og:description" content="Zero-upload browser utilities, offline one-time-license engineering suites, and Base Mainnet USDC x402 MCP tools.">
+  <meta property="og:title" content="Sovereign Engineering Studio — Live GEO Grader, Offline Pro Suites &amp; x402 APIs">
+  <meta property="og:description" content="Scan your site's AI-Search (GEO) readiness in 5 seconds, run zero-upload browser utilities, or plug 8 live Base Mainnet USDC x402 APIs into Claude &amp; Cursor via MCP.">
   <meta property="og:type" content="website">
   <script type="application/ld+json">
   {
@@ -18,6 +18,8 @@
     "sameAs": [
       "https://github.com/hathoai",
       "https://github.com/hathoai/sovereign-x402-mcp",
+      "https://github.com/hathoai/sovereign-x402-gateway",
+      "https://glama.ai/mcp/servers/hathoai/sovereign-x402-mcp",
       "https://github.com/hathoai/schema-guard-lite",
       "https://github.com/hathoai/log-sentinel-lite",
       "https://github.com/hathoai/site-pulse-seo-lite"
@@ -25,24 +27,38 @@
   }
   </script>
   <style>
-    :root{--bg:#090d16;--card:#111827;--border:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#38bdf8;--green:#10b981;--btn:#2563eb}
+    :root{--bg:#090d16;--card:#111827;--card2:#0f172a;--border:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#38bdf8;--green:#10b981;--amber:#f59e0b;--red:#ef4444;--btn:#2563eb}
     *{box-sizing:border-box}
     body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-    .wrap{max-width:1080px;margin:0 auto;padding:36px 20px 72px}
-    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+    .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 72px}
+    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--border)}
     .brand{font-weight:800;font-size:20px;letter-spacing:-0.02em}
     nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px;font-weight:600}
     nav a:hover{color:var(--accent)}
-    .hero{padding:44px 0 28px}
+    .hero{padding:36px 0 24px}
     .badge{display:inline-block;background:rgba(16,185,129,.14);color:var(--green);border:1px solid rgba(16,185,129,.35);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:14px}
-    h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:0 0 14px;letter-spacing:-0.03em}
-    .lead{color:var(--muted);font-size:17px;max-width:740px;margin:0 0 24px}
-    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-    .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:14px}
+    h1{font-size:clamp(28px,4.2vw,42px);line-height:1.15;margin:0 0 12px;letter-spacing:-0.03em}
+    .lead{color:var(--muted);font-size:16.5px;max-width:780px;margin:0 0 22px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none;font-size:14px;border:none;cursor:pointer;transition:opacity .15s}
+    .btn:hover{opacity:.92}
     .btn-primary{background:var(--btn);color:#fff}
     .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
     .btn-green{background:var(--green);color:#042f2e}
-    h2{font-size:22px;margin:40px 0 16px;letter-spacing:-0.02em}
+    .geo-box{background:linear-gradient(180deg,#111b2e 0%,#0d1424 100%);border:1px solid #26354d;border-radius:16px;padding:24px;margin:20px 0 12px}
+    .geo-box h2{margin:0 0 6px;font-size:20px}
+    .geo-sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+    .geo-form{display:flex;gap:10px;flex-wrap:wrap}
+    .geo-input{flex:1;min-width:240px;padding:12px 14px;border-radius:10px;border:1px solid #334155;background:#090d16;color:#fff;font-size:15px}
+    .geo-result{display:none;margin-top:18px;padding-top:18px;border-top:1px solid #1e293b}
+    .score-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:14px}
+    .score-pill{font-size:28px;font-weight:800;padding:8px 18px;border-radius:12px;background:#090d16;border:1px solid #334155}
+    .bot-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+    .bot-chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid #1f2937}
+    .bot-ok{background:rgba(16,185,129,.14);color:var(--green);border-color:rgba(16,185,129,.35)}
+    .bot-bad{background:rgba(239,68,68,.14);color:var(--red);border-color:rgba(239,68,68,.35)}
+    .issue-list{margin:8px 0 16px;padding-left:20px;color:#fca5a5;font-size:14px}
+    h2{font-size:22px;margin:38px 0 16px;letter-spacing:-0.02em}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
     .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
     .card h3{margin:0 0 8px;font-size:18px}
@@ -50,6 +66,9 @@
     .tag{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700;margin-bottom:6px}
     .price{font-size:15px;font-weight:700;color:var(--green);margin-bottom:12px}
     code{background:#1f2937;padding:2px 6px;border-radius:6px;font-size:12.5px}
+    .ep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:14px 0 18px}
+    .ep-item{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px}
+    .ep-item strong{color:var(--green)}
     footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     footer a{color:var(--accent);text-decoration:none}
   </style>
@@ -59,25 +78,95 @@
     <header>
       <div class="brand">Sovereign Engineering Studio</div>
       <nav>
-        <a href="#free-tools">Free Browser Tools</a>
+        <a href="#geo-grader">Free GEO Grader</a>
+        <a href="#free-tools">Browser Tools</a>
         <a href="#pro-suites">Offline Pro Suites</a>
-        <a href="#x402-mcp">x402 &amp; MCP APIs</a>
-        <a href="go/store.html">Live Storefront (USDC -10%)</a>
+        <a href="#x402-mcp">8 x402 &amp; MCP APIs</a>
+        <a href="go/store.html">USDC Checkout (-10%)</a>
       </nav>
     </header>
 
     <section class="hero">
-      <div class="badge">100% Zero-Upload Browser Tools · Offline One-Time Licenses · Base Mainnet x402 APIs</div>
-      <h1>Deterministic Data Hygiene, Log Forensics &amp; Web3 Security — Without Cloud Lock-In</h1>
-      <p class="lead">Run our free client-side tools right inside your browser (zero bytes leave your device), download unlimited offline Python CLI/Web suites with a single one-time license, or plug our 6 Base Mainnet USDC x402 APIs directly into Claude &amp; Cursor via MCP.</p>
-      <div class="cta-row">
-        <a class="btn btn-green" href="go/store.html">Free 5-Second Live GEO AI-Search Grader &amp; 1-Click Base USDC</a>
-        <a class="btn btn-primary" href="#free-tools">Launch Free Browser Tools</a>
-        <a class="btn btn-outline" href="https://github.com/hathoai/sovereign-x402-mcp">Install MCP Server (9 x402 Tools)</a>
+      <div class="badge">Live 24/7 Cloud x402 Gateway · Indexed on x402scan.com · Glama MCP Rated B · Zero-Cloud Pro Suites</div>
+      <h1>AI-Search (GEO) Visibility, Deterministic Data Hygiene &amp; Base Mainnet x402 APIs</h1>
+      <p class="lead">Audit whether ChatGPT Search, Claude, and Perplexity can read your domain in 5 seconds, run 100% client-side browser tools, buy lifetime offline Pro suites, or wire 8 live Base Mainnet USDC x402 endpoints directly into AI agents via MCP.</p>
+
+      <div id="geo-grader" class="geo-box">
+        <h2>Free 5-Second Live AI-Search (GEO) Visibility Scanner</h2>
+        <p class="geo-sub">Checks live <code>robots.txt</code> access for 8 AI Crawlers (<code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>...), <code>/llms.txt</code>, <code>/llms-full.txt</code>, <code>JSON-LD</code> Schema.org, OpenGraph, and HSTS trust headers directly via our 24/7 cloud oracle.</p>
+        <form id="geoForm" class="geo-form">
+          <input id="geoDomain" class="geo-input" type="text" placeholder="Enter your domain (e.g. stripe.com or yoursite.com)" required>
+          <button id="geoBtn" class="btn btn-green" type="submit">Scan AI-Search Score Free &rarr;</button>
+        </form>
+        <div id="geoStatus" style="margin-top:10px;font-size:13px;color:var(--muted)"></div>
+        <div id="geoResult" class="geo-result"></div>
       </div>
     </section>
 
-    <h2 id="free-tools">1. Free 100% Client-Side Browser Tools (No Sign-Up, Zero Uploads)</h2>
+    <h2 id="pro-suites">1. Unlimited Offline Pro Suites (One-Time License — No SaaS Subscription)</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="tag">Offline Desktop Web UI + CLI · Upgraded v2.0</div>
+          <h3>SchemaGuard Pro v2.0</h3>
+          <div class="price">$29 One-Time (Gumroad) · $26.10 Base USDC (-10%)</div>
+          <p>O(1) constant-memory streaming CSV/TSV/JSONL profiler, Schema &amp; Statistical Drift Diff (currency unit/NULL spikes/PK dupes), Deterministic HMAC-SHA256 PII Vault, and <code>dbt schema.yml</code>, Pydantic v2, Pandera, PostgreSQL &amp; BigQuery DDL export.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://haminthoai.gumroad.com/l/ukjvnb">Buy on Gumroad ($29)</a>
+          <a class="btn btn-outline" href="go/store.html">Pay Base USDC ($26.10)</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Offline Streaming Forensics + WAF</div>
+          <h3>LogSentinel Pro</h3>
+          <div class="price">$34 One-Time (Gumroad) · $30.60 Base USDC (-10%)</div>
+          <p>Zero-cloud Nginx/Apache/JSONL/<code>.gz</code> log forensics, route-normalized p50/p95/p99 latency, scanner &amp; exploit breakdown, <code>nginx deny</code> &amp; Cloudflare WAF expressions + bot egress savings calculator.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://haminthoai.gumroad.com/l/xkxavc">Buy on Gumroad ($34)</a>
+          <a class="btn btn-outline" href="go/store.html">Pay Base USDC ($30.60)</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Complete Engineering &amp; Trading Risk Stack</div>
+          <h3>All-Access Bundle &amp; PropFirm Guard</h3>
+          <div class="price">All-Access $69 ($62.10 USDC) · PropFirm Guard $29</div>
+          <p>Get SchemaGuard Pro v2.0 + LogSentinel Pro + SitePulse GEO/SEO Pro in one lifetime bundle, or grab PropFirm Guard v1 ($29) for deterministic multi-account drawdown &amp; risk limit enforcement.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-green" href="go/store.html">Bundle Checkout ($62.10 USDC)</a>
+          <a class="btn btn-outline" href="https://haminthoai.gumroad.com/l/kdwubd">PropFirm Guard ($29)</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="x402-mcp">2. For AI Agents: Official MCP Server &amp; 8 Live Base Mainnet USDC x402 APIs</h2>
+    <div class="card">
+      <p>Permanent 24/7 HTTPS gateway indexed on <strong>x402scan.com</strong> (0 warnings) &amp; <strong>Glama MCP (Grade B)</strong>. Settle per-call Base Mainnet USDC micropayments ($0.01–$0.04) via PayAI Facilitator with zero API keys or subscriptions.</p>
+      <div class="ep-grid">
+        <div class="ep-item"><code>POST /v1/x402/evm-token-deep-intel</code><br><strong>$0.01 USDC</strong> · Live RPC EIP-1967 proxy, mint/pause/blacklist &amp; supply</div>
+        <div class="ep-item"><code>POST /v1/x402/domain-trust-geo-intel</code><br><strong>$0.01 USDC</strong> · Live TLS, 8 AI-crawlers, /llms.txt &amp; GEO score</div>
+        <div class="ep-item"><code>POST /v1/x402/csv-pii-audit</code><br><strong>$0.01 USDC</strong> · CSV/TSV PII detection, redaction &amp; SQL DDL</div>
+        <div class="ep-item"><code>POST /v1/x402/seo-page-audit</code><br><strong>$0.02 USDC</strong> · HTML5 technical SEO &amp; JSON-LD validator</div>
+        <div class="ep-item"><code>POST /v1/x402/evm-tx-preflight</code><br><strong>$0.02 USDC</strong> · Live eth_getCode &amp; MAX_UINT256 trap guard</div>
+        <div class="ep-item"><code>POST /v1/x402/token-allowance-risk</code><br><strong>$0.02 USDC</strong> · Live ERC-20 allowance &amp; balance exposure</div>
+        <div class="ep-item"><code>POST /v1/x402/log-forensics</code><br><strong>$0.03 USDC</strong> · Nginx/Apache attack forensics &amp; WAF rules</div>
+        <div class="ep-item"><code>POST /v1/x402/solidity-security-scan</code><br><strong>$0.04 USDC</strong> · CEI reentrancy, delegatecall &amp; access scan</div>
+      </div>
+      <p style="margin-bottom:14px"><strong>Quickstart MCP (Claude / Cursor / Windsurf):</strong> <code>pip install git+https://github.com/hathoai/sovereign-x402-mcp.git</code> · Streamable HTTP MCP: <code>https://sovereign-x402-gateway.onrender.com/mcp</code></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/hathoai/sovereign-x402-mcp">sovereign-x402-mcp (GitHub)</a>
+        <a class="btn btn-outline" href="https://glama.ai/mcp/servers/hathoai/sovereign-x402-mcp">Glama MCP Listing</a>
+        <a class="btn btn-outline" href="https://sovereign-x402-gateway.onrender.com/.well-known/x402">Live /.well-known/x402</a>
+        <a class="btn btn-outline" href="https://sovereign-x402-gateway.onrender.com/openapi.json">OpenAPI 3.1 Spec</a>
+        <a class="btn btn-outline" href="api-live.json">api-live.json</a>
+      </div>
+    </div>
+
+    <h2 id="free-tools">3. Free 100% Client-Side Browser Tools (No Sign-Up, Zero Uploads)</h2>
     <div class="grid">
       <div class="card">
         <div>
@@ -105,61 +194,84 @@
       </div>
     </div>
 
-    <h2 id="pro-suites">2. Unlimited Offline Pro Suites (One-Time License — No SaaS Subscription)</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <div class="tag">Offline Desktop Web UI + CLI</div>
-          <h3>SchemaGuard Pro v1.1</h3>
-          <div class="price">$29 One-Time (Gumroad) · $26.10 USDC (-10%)</div>
-          <p>Multi-file CSV/TSV/JSON/JSONL/native <code>.xlsx</code> cleaner, UTF-16/BOM &amp; ragged row repair, deterministic PII redaction, schema drift diff, and Postgres/SQLite/Snowflake SQL DDL export.</p>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://haminthoai.gumroad.com/l/ukjvnb">Buy on Gumroad ($29)</a>
-          <a class="btn btn-outline" href="https://github.com/hathoai/schema-guard-lite">Free LITE Repo</a>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <div class="tag">Offline Streaming Forensics + WAF</div>
-          <h3>LogSentinel Pro v1.1</h3>
-          <div class="price">$34 One-Time (Gumroad) · $30.60 USDC (-10%)</div>
-          <p>Zero-cloud Nginx/Apache/JSONL/<code>.gz</code> log forensics, route-normalized p50/p95/p99 latency, attack pattern breakdown, <code>nginx deny</code> &amp; Cloudflare WAF expressions + bot egress savings.</p>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://haminthoai.gumroad.com/l/xkxavc">Buy on Gumroad ($34)</a>
-          <a class="btn btn-outline" href="https://github.com/hathoai/log-sentinel-lite">Free LITE Repo</a>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <div class="tag">Offline Crawler &amp; SERP Simulator</div>
-          <h3>SitePulse SEO Pro v1.1 &amp; PropFirm Guard</h3>
-          <div class="price">All-Access Bundle $69 · $62.10 USDC (-10%)</div>
-          <p>Audit HTML5 builds, broken links, orphan pages, sitemap ghosts, JSON-LD &amp; Google SERP snippets locally — or get PropFirm Guard v1 ($29) for deterministic trading drawdown risk checks.</p>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-green" href="go/store.html">Bundle Checkout ($62.10 USDC)</a>
-          <a class="btn btn-outline" href="https://haminthoai.gumroad.com/l/kdwubd">PropFirm Guard ($29)</a>
-        </div>
-      </div>
-    </div>
-
-    <h2 id="x402-mcp">3. For AI Agents: Official MCP Server &amp; 6 x402 Base Mainnet USDC APIs</h2>
-    <div class="card">
-      <p>Connect Claude Desktop, Cursor, Windsurf, or autonomous x402 agents directly to 6 deterministic pay-per-call APIs ($0.01–$0.04 Base Mainnet USDC via PayAI Facilitator, zero API keys). Dynamic live gateway pointer always published at <a href="api-live.json" style="color:var(--accent)"><code>https://hathoai.github.io/api-live.json</code></a>.</p>
-      <p style="margin-bottom:14px"><code>pip install git+https://github.com/hathoai/sovereign-x402-mcp.git</code></p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/hathoai/sovereign-x402-mcp">sovereign-x402-mcp on GitHub</a>
-        <a class="btn btn-outline" href="go/store.html?path=/.well-known/x402">Live /.well-known/x402 Catalog</a>
-        <a class="btn btn-outline" href="go/store.html?path=/openapi.json">OpenAPI 3.1 Spec</a>
-      </div>
-    </div>
-
     <footer>
       <div>Treasury (Base / Arbitrum / Polygon / Optimism / Ethereum): <code>0x24b41A1A536aA9969AEC93aDf2E2f4A9eC22c2Dc</code></div>
-      <div><a href="https://github.com/hathoai">GitHub @hathoai</a> · <a href="sitemap.xml">Sitemap</a></div>
+      <div><a href="https://github.com/hathoai">GitHub @hathoai</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">Sitemap</a></div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById("geoForm");
+      const input = document.getElementById("geoDomain");
+      const btn = document.getElementById("geoBtn");
+      const statusEl = document.getElementById("geoStatus");
+      const resultEl = document.getElementById("geoResult");
+      const API_URL = "https://sovereign-x402-gateway.onrender.com/api/geo/scan";
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const domain = input.value.trim();
+        if (!domain) return;
+        btn.disabled = true;
+        btn.textContent = "Scanning live AI crawlers...";
+        statusEl.textContent = "Querying live robots.txt, /llms.txt, JSON-LD & trust headers...";
+        resultEl.style.display = "none";
+
+        try {
+          const resp = await fetch(API_URL, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({domain})
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            statusEl.textContent = "Scan error: " + (data.error || "Unable to scan domain.");
+            return;
+          }
+          statusEl.textContent = "Live scan complete for " + data.domain + " (HTTP " + data.http_status + ").";
+          const color = data.geo_ai_score >= 75 ? "#10b981" : data.geo_ai_score >= 55 ? "#f59e0b" : "#ef4444";
+          const botsHtml = Object.entries(data.ai_crawlers || {}).map(([name, st]) => {
+            const cls = st === "ALLOWED" ? "bot-chip bot-ok" : "bot-chip bot-bad";
+            return `<span class="${cls}">${esc(name)}: ${esc(st)}</span>`;
+          }).join("");
+          const issuesHtml = (data.issues && data.issues.length)
+            ? `<ul class="issue-list">${data.issues.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`
+            : `<p style="color:#10b981;font-weight:600">No major GEO blockers found on homepage.</p>`;
+
+          resultEl.innerHTML = `
+            <div class="score-row">
+              <div class="score-pill" style="color:${color}">${esc(data.geo_ai_score)}/100 · Grade ${esc(data.grade)}</div>
+              <div>
+                <div style="font-weight:700;font-size:16px">${esc(data.domain)}</div>
+                <div style="font-size:13px;color:#9ca3af">
+                  /llms.txt: <strong>${data.has_llms_txt ? "Present" : "Missing"}</strong> ·
+                  JSON-LD: <strong>${data.has_json_ld ? "Present" : "Missing"}</strong> ·
+                  HSTS: <strong>${data.has_hsts ? "Enabled" : "Missing"}</strong>
+                </div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:#9ca3af;font-weight:700;text-transform:uppercase;letter-spacing:.05em">8 AI Crawler Permissions (robots.txt)</div>
+            <div class="bot-grid">${botsHtml}</div>
+            ${issuesHtml}
+            <div class="cta-row">
+              <a class="btn btn-green" href="go/store.html">Unlock Auto-Compiled GEO Fix Pack ($17.10 Base USDC)</a>
+              <a class="btn btn-primary" href="https://haminthoai.gumroad.com/l/ukjvnb">SchemaGuard Pro v2.0 ($29 Gumroad)</a>
+            </div>
+          `;
+          resultEl.style.display = "block";
+        } catch (err) {
+          statusEl.textContent = "Cloud scanner waking up — please retry in 5 seconds or open the Live Storefront.";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Scan AI-Search Score Free →";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
