@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free AI-Search llms.txt, robots.txt &amp; JSON-LD GEO Generator (100% Client-Side)</title>
+  <meta name="description" content="Generate production-ready llms.txt, AI-crawler-friendly robots.txt (GPTBot, ClaudeBot, PerplexityBot), and Organization/SoftwareApplication JSON-LD Schema.org locally in your browser. Zero uploads.">
+  <link rel="canonical" href="https://hathoai.github.io/tools/llms-txt-geo-generator.html">
+  <meta property="og:title" content="Free AI-Search llms.txt, robots.txt &amp; JSON-LD GEO Generator">
+  <meta property="og:description" content="100% client-side GEO generator for ChatGPT Search, Perplexity, Claude &amp; Google AI Overviews. Instant Copy &amp; Download.">
+  <style>
+    :root{--bg:#090d16;--card:#111827;--border:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#38bdf8;--green:#10b981;--btn:#2563eb}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:24px}
+    header a{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px}
+    h1{font-size:clamp(24px,3.6vw,34px);margin:0 0 8px;letter-spacing:-0.02em}
+    .sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+    label{display:block;font-size:12.5px;font-weight:700;color:#cbd5e1;margin:10px 0 5px}
+    input,textarea,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #334155;background:#090d16;color:#fff;font-size:14px;font-family:inherit}
+    textarea{resize:vertical}
+    .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:9px;font-weight:700;font-size:13.5px;text-decoration:none;border:none;cursor:pointer}
+    .btn-green{background:var(--green);color:#042f2e}
+    .btn-primary{background:var(--btn);color:#fff}
+    .btn-outline{background:transparent;color:var(--text);border:1px solid #334155}
+    .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+    .tab{padding:8px 14px;border-radius:8px;background:#0f172a;color:var(--muted);border:1px solid var(--border);cursor:pointer;font-weight:700;font-size:13px}
+    .tab.active{background:#1d4ed8;color:#fff;border-color:#2563eb}
+    pre{margin:0;background:#05080f;border:1px solid #1e293b;border-radius:10px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.5;max-height:420px;color:#e2e8f0;white-space:pre-wrap}
+    .cta-box{margin-top:26px;background:linear-gradient(135deg,#0f172a,#172554);border:1px solid #2563eb;border-radius:14px;padding:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+    .status{font-size:12.5px;color:var(--green);min-height:18px;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="../index.html">&larr; Sovereign Engineering Studio</a>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="../index.html#geo-grader">Live 5s GEO Grader</a>
+        <a href="../go/store.html">Unlock Full GEO Fix Pack ($17.10 USDC)</a>
+      </div>
+    </header>
+
+    <h1>Free AI-Search <code>llms.txt</code>, <code>robots.txt</code> &amp; JSON-LD GEO Generator</h1>
+    <p class="sub">100% client-side in your browser — zero data uploaded. Generate clean, citation-ready files for ChatGPT Search, Perplexity, Claude, and Google AI Overviews in 10 seconds.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:18px">1. Brand &amp; Site Details</h2>
+        <label for="brand">Brand / Product Name</label>
+        <input id="brand" value="Acme Cloud Analytics">
+
+        <label for="domain">Canonical Website URL</label>
+        <input id="domain" value="https://acme-analytics.example">
+
+        <label for="summary">One-Sentence Citation Summary (What AI should quote)</label>
+        <textarea id="summary" rows="2">Deterministic privacy-first product analytics and SQL anomaly alerting for engineering teams.</textarea>
+
+        <label for="pages">Key URLs (one per line: Title | /path | Short description)</label>
+        <textarea id="pages" rows="4">Pricing | /pricing | Transparent one-time and team plans
+Documentation | /docs | API reference, SDK quickstarts, and webhook specs
+Security | /security | Zero-cloud architecture and SOC2 controls</textarea>
+
+        <label for="schemaType">Schema.org Type</label>
+        <select id="schemaType">
+          <option value="SoftwareApplication">SoftwareApplication (SaaS / DevTool)</option>
+          <option value="Organization">Organization (Company / Agency)</option>
+          <option value="WebSite">WebSite (Content / Publisher)</option>
+        </select>
+
+        <label for="aiPolicy">AI Crawler Policy (8 Major AI Bots)</label>
+        <select id="aiPolicy">
+          <option value="allow_all">Allow All 8 AI Search &amp; Citation Crawlers (Recommended for GEO)</option>
+          <option value="search_only">Allow Search Citations (OAI-SearchBot, PerplexityBot, ClaudeBot) / Block Training (CCBot)</option>
+        </select>
+
+        <div class="btn-row">
+          <button id="genBtn" class="btn btn-green" type="button">Regenerate All 3 Files</button>
+          <button id="copyBtn" class="btn btn-primary" type="button">Copy Active File</button>
+          <button id="dlBtn" class="btn btn-outline" type="button">Download Active File</button>
+        </div>
+        <div id="status" class="status"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:18px">2. Generated GEO Output</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="llms" type="button">llms.txt</button>
+          <button class="tab" data-tab="robots" type="button">robots.txt</button>
+          <button class="tab" data-tab="jsonld" type="button">jsonld-schema.html</button>
+        </div>
+        <pre id="out"></pre>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#38bdf8;letter-spacing:.05em">Verify Your Live Domain Next</div>
+        <div style="font-size:18px;font-weight:800;margin:4px 0">Want us to crawl your real site &amp; auto-compile a full GEO Fix Pack?</div>
+        <div style="font-size:14px;color:#cbd5e1">Run our live 5-second AI-Search scanner on your domain or unlock the offline Pro Suite + auto-compiled ZIP.</div>
+      </div>
+      <div class="btn-row" style="margin-top:0">
+        <a class="btn btn-green" href="../index.html#geo-grader">Run Free 5s Live Scan</a>
+        <a class="btn btn-primary" href="../go/store.html">Unlock Full Fix Pack ($17.10 USDC)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const files = { llms: "", robots: "", jsonld: "" };
+      const filenames = { llms: "llms.txt", robots: "robots.txt", jsonld: "jsonld-schema.html" };
+      let active = "llms";
+
+      const el = id => document.getElementById(id);
+      const out = el("out");
+      const status = el("status");
+
+      function cleanUrl(u) {
+        let s = (u || "").trim().replace(/\/+$/, "");
+        if (s && !/^https?:\/\//i.test(s)) s = "https://" + s;
+        return s || "https://example.com";
+      }
+
+      function generate() {
+        const brand = (el("brand").value || "My Brand").trim();
+        const url = cleanUrl(el("domain").value);
+        const summary = (el("summary").value || "").trim();
+        const schemaType = el("schemaType").value;
+        const policy = el("aiPolicy").value;
+        const pageLines = (el("pages").value || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+
+        const llmsLinks = pageLines.map(line => {
+          const parts = line.split("|").map(p => p.trim());
+          const title = parts[0] || "Page";
+          const path = parts[1] || "/";
+          const desc = parts[2] ? ": " + parts[2] : "";
+          const full = /^https?:\/\//i.test(path) ? path : url + (path.startsWith("/") ? path : "/" + path);
+          return `- [${title}](${full})${desc}`;
+        });
+
+        files.llms = [
+          `# ${brand}`,
+          ``,
+          `> ${summary}`,
+          ``,
+          `## Canonical URL`,
+          `- Homepage: ${url}/`,
+          `- Sitemap: ${url}/sitemap.xml`,
+          ``,
+          `## Key Resources`,
+          ...llmsLinks,
+          ``
+        ].join("\n");
+
+        const allowBots = ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "Applebot-Extended"];
+        const extraBots = ["CCBot", "Bytespider"];
+        const rLines = [
+          `# AI-Search (GEO) Optimized robots.txt for ${brand}`,
+          `User-agent: *`,
+          `Allow: /`,
+          ``
+        ];
+        allowBots.forEach(b => {
+          rLines.push(`User-agent: ${b}`, `Allow: /`, ``);
+        });
+        extraBots.forEach(b => {
+          rLines.push(`User-agent: ${b}`, policy === "allow_all" ? `Allow: /` : `Disallow: /`, ``);
+        });
+        rLines.push(`Sitemap: ${url}/sitemap.xml`, ``);
+        files.robots = rLines.join("\n");
+
+        const ld = {
+          "@context": "https://schema.org",
+          "@type": schemaType,
+          "name": brand,
+          "url": url + "/",
+          "description": summary
+        };
+        if (schemaType === "SoftwareApplication") {
+          ld.applicationCategory = "DeveloperApplication";
+          ld.operatingSystem = "Web, macOS, Linux, Windows";
+        }
+        files.jsonld = `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n<\/script>\n`;
+
+        out.textContent = files[active];
+      }
+
+      document.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          active = btn.dataset.tab;
+          out.textContent = files[active];
+        });
+      });
+
+      ["brand", "domain", "summary", "pages", "schemaType", "aiPolicy"].forEach(id => {
+        el(id).addEventListener("input", generate);
+        el(id).addEventListener("change", generate);
+      });
+
+      el("genBtn").addEventListener("click", () => {
+        generate();
+        status.textContent = "Regenerated llms.txt, robots.txt & JSON-LD locally.";
+      });
+
+      el("copyBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(files[active]);
+          status.textContent = "Copied " + filenames[active] + " to clipboard.";
+        } catch (_) {
+          status.textContent = "Select and copy the output box directly.";
+        }
+      });
+
+      el("dlBtn").addEventListener("click", () => {
+        const blob = new Blob([files[active]], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filenames[active];
+        a.click();
+        URL.revokeObjectURL(a.href);
+        status.textContent = "Downloaded " + filenames[active] + ".";
+      });
+
+      generate();
+    })();
+  </script>
+</body>
+</html>
